@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { sql } from "@/lib/db"
-import { signToken } from "@/lib/auth"
+import { createToken } from "@/lib/auth"
 import { cookies } from "next/headers"
 
 export async function POST(request: NextRequest) {
@@ -42,7 +42,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Create JWT token
-    const token = await signToken({
+    const token = await createToken({
       userId: user.id,
       email: user.email,
       role: user.role,
